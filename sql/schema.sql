@@ -1,4 +1,4 @@
-CREATE TABLE clientes (
+CREATE TABLE if not exists clientes (
     cliente_id     INT PRIMARY KEY,
     nome           VARCHAR(100) NOT NULL,
     segmento       VARCHAR(30) NOT NULL,
@@ -7,7 +7,7 @@ CREATE TABLE clientes (
     data_cadastro  DATE NOT NULL 
 );
 
-CREATE TABLE materiais (
+CREATE TABLE if not exists materiais (
     material_id  INT PRIMARY KEY,
     descricao    VARCHAR(200) NOT NULL,
     categoria    VARCHAR(100) NOT NULL,
@@ -16,14 +16,14 @@ CREATE TABLE materiais (
     preco_venda  DECIMAL(10, 2) NOT NULL
 );
 
-CREATE TABLE fornecedores (
+CREATE TABLE if not exists fornecedores (
     fornecedor_id INT PRIMARY KEY AUTO_INCREMENT,
     nome          VARCHAR(100) NOT NULL,
     uf            CHAR(2) NOT NULL,
     prazo_pagamento_dias INT NOT NULL
 );
 
-CREATE TABLE calendario (
+CREATE TABLE if not exists calendario (
     data DATE PRIMARY KEY,
     ano SMALLINT NOT NULL,
     trimestre TINYINT NOT NULL,
@@ -32,7 +32,7 @@ CREATE TABLE calendario (
     dia_semana VARCHAR(15) NOT NULL
 );
 
-CREATE TABLE pedidos_venda (
+CREATE TABLE if not exists pedidos_venda (
     pedido_id INT PRIMARY KEY AUTO_INCREMENT,
     cliente_id INT NOT NULL,
     data_pedido DATE NOT NULL,
@@ -42,7 +42,7 @@ CREATE TABLE pedidos_venda (
     FOREIGN KEY (cliente_id) REFERENCES clientes(cliente_id)
 );
 
-CREATE TABLE itens_pedido_venda (
+CREATE TABLE if not exists itens_pedido_venda (
     item_venda_id INT PRIMARY KEY AUTO_INCREMENT,
     pedido_id INT NOT NULL,
     material_id INT NOT NULL,
@@ -53,7 +53,7 @@ CREATE TABLE itens_pedido_venda (
     FOREIGN KEY (material_id) REFERENCES materiais(material_id)
 );
 
-CREATE TABLE faturas (
+CREATE TABLE if not exists faturas (
     fatura_id INT PRIMARY KEY AUTO_INCREMENT,
     pedido_id INT NOT NULL UNIQUE,
     data_emissao DATE NOT NULL,
@@ -61,18 +61,18 @@ CREATE TABLE faturas (
     FOREIGN KEY (pedido_id) REFERENCES pedidos_venda(pedido_id)
 );
 
-CREATE TABLE titulos_receber (
+CREATE TABLE if not exists titulos_receber (
     titulo_id INT PRIMARY KEY AUTO_INCREMENT,
     fatura_id INT NOT NULL,
     cliente_id INT NOT NULL,
     valor DECIMAL(12, 2) NOT NULL,
     data_vencimento DATE NOT NULL,
     data_pagamento DATE NULL,   
-    FOREIGN KEY (fatura_id) REFERENCES faturas(fatura_id)
+    FOREIGN KEY (fatura_id) REFERENCES faturas(fatura_id),
     FOREIGN KEY (cliente_id) REFERENCES clientes(cliente_id)
 );
 
-CREATE TABLE pedidos_compra (
+CREATE TABLE if not exists pedidos_compra (
     pedido_compra_id INT PRIMARY KEY AUTO_INCREMENT,
     fornecedor_id INT NOT NULL,
     data_pedido DATE NOT NULL,
@@ -82,7 +82,7 @@ CREATE TABLE pedidos_compra (
     FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(fornecedor_id)
 );
 
-CREATE TABLE itens_pedido_compra (
+CREATE TABLE if not exists itens_pedido_compra (
     item_compra_id INT PRIMARY KEY AUTO_INCREMENT,
     pedido_compra_id INT NOT NULL,
     material_id INT NOT NULL,
